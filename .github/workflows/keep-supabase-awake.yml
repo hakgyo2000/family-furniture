@@ -1,0 +1,22 @@
+# 무료 Supabase 프로젝트가 오래 안 쓰여 일시 정지되지 않도록 사흘마다 저장소를 한 번 읽어요.
+name: Supabase 깨우기
+on:
+  schedule:
+    - cron: "17 3 */3 * *"   # 사흘마다 한국시간 12:17쯤
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 배치안 목록 1개 읽기
+        run: |
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" \
+              "https://tmpppcrdbbmtgwvymkjp.supabase.co/rest/v1/plans?select=id&limit=1" \
+              -H "apikey: sb_publishable_rsYuf2vdOR_jLI3JXyk8ig_-bc8WoID")
+            echo "시도 $i: $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 30
+          done
+          echo "저장소가 응답하지 않아요. Supabase 대시보드에서 프로젝트 상태를 확인하세요."
+          exit 1
