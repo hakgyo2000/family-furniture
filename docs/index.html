@@ -221,7 +221,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);background:var(
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-const APP_VER='1795665484';
+const APP_VER='1797207893';
 const SB_URL='https://tmpppcrdbbmtgwvymkjp.supabase.co',SB_KEY='sb_publishable_rsYuf2vdOR_jLI3JXyk8ig_-bc8WoID';
 (function(){
 "use strict";
@@ -721,7 +721,7 @@ function renderPlans(){const el=$('plans');el.textContent='';
     const s=document.createElement('div');s.className='s';s.textContent=`${p.author||'이름 없음'} · 가구 ${(p.items||[]).length}개${p.updatedAt?' · '+ago(p.updatedAt):''}`;
     const row=document.createElement('div');row.className='row';
     const ob=document.createElement('button');ob.className='btn sm';ob.textContent='열기';ob.onclick=()=>twoStep(ob,dirty&&p.id!==curPlan.id,'바꾼 내용 버리고 열기',()=>openPlan(p));row.appendChild(ob);
-    if(isMine(p)){const db_=document.createElement('button');db_.className='btn sm danger';db_.textContent='삭제';db_.onclick=()=>twoStep(db_,true,'정말 삭제',()=>deletePlan(p));row.appendChild(db_)}
+    {const db_=document.createElement('button');db_.className='btn sm danger';db_.textContent='삭제';db_.title='한 번 더 누르면 지워져요 · 되돌릴 수 없어요';db_.onclick=()=>twoStep(db_,true,'한 번 더 누르면 삭제',()=>deletePlan(p));row.appendChild(db_)}
     const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.id='cmp-'+p.id;cb.checked=checked.has(p.id);
     cb.onchange=()=>{if(cb.checked){if(checked.size>=2){cb.checked=false;toast('두 개까지 고를 수 있어요');return}checked.add(p.id)}else checked.delete(p.id);updCmpBtn()};
     lb.append(cb,document.createTextNode('비교'));row.appendChild(lb);
